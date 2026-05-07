@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>伝統色のいろは — 日本の色・和色</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600&family=Zen+Old+Mincho:wght@400;700;900&family=Shippori+Mincho+B1:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f6f1e9;
+  --paper2: #ede8df;
+  --ink: #19130d;
+  --ink2: #3a2f24;
+  --muted: #7a6a58;
+  --faint: #c8b9a5;
+  --gold: #9e7a2e;
+  --gold2: #c9a55a;
+  --border: rgba(160,130,90,0.22);
+  --shadow: rgba(40,25,10,0.1);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Noto Serif JP', serif;
+  min-height: 100vh;
+}
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events:none; z-index:0;
+}
+nav {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(246,241,233,0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; height: 52px; gap: 12px;
+}
+.nav-logo {
+  font-family: 'Zen Old Mincho', serif;
+  font-size: 17px; font-weight: 700;
+  letter-spacing: 0.08em; color: var(--ink); white-space: nowrap; flex-shrink: 0;
+}
+.nav-logo span {
+  font-size: 10px; font-family: 'Shippori Mincho B1', serif;
+  color: var(--muted); letter-spacing: 0.3em; margin-left: 8px; font-weight: 400;
+}
+.nav-cats {
+  display: flex; gap: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+}
+.nav-cats::-webkit-scrollbar { display:none; }
+.nav-cat {
+  font-family: 'Shippori Mincho B1', serif; font-size: 13px;
+  letter-spacing: 0.08em; padding: 6px 12px;
+  border: none; background: transparent; color: var(--muted); cursor: pointer;
+  white-space: nowrap; border-bottom: 2px solid transparent; transition: all 0.2s;
+}
+.nav-cat:hover { color: var(--ink); }
+.nav-cat.active { color: var(--ink); border-bottom-color: var(--gold); font-weight: 500; }
+.nav-search { position: relative; flex-shrink: 0; }
+.nav-search input {
+  font-family: 'Noto Serif JP', serif; font-size: 12px;
+  padding: 5px 12px 5px 28px; border: 1px solid var(--border);
+  background: rgba(255,255,255,0.6); color: var(--ink);
+  border-radius: 20px; outline: none; width: 150px; transition: all 0.2s;
+}
+.nav-search input:focus { border-color: var(--gold); background: white; width: 190px; }
+.nav-search input::placeholder { color: var(--faint); }
+.nav-search-icon {
+  position: absolute; left: 9px; top: 50%; transform: translateY(-50%);
+  font-size: 12px; color: var(--muted); pointer-events: none;
+}
+.hero {
+  text-align: center; padding: 60px 24px 44px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '和';
+  position: absolute; font-family: 'Zen Old Mincho', serif;
+  font-size: 380px; font-weight: 900; color: rgba(160,130,90,0.04);
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  pointer-events: none; line-height: 1; user-select: none;
+}
+.hero-title {
+  font-family: 'Zen Old Mincho', serif;
+  font-size: clamp(28px, 5vw, 50px); font-weight: 700;
+  letter-spacing: 0.2em; line-height: 1.1;
+}
+.hero-sub {
+  font-family: 'Shippori Mincho B1', serif; font-size: 12px;
+  letter-spacing: 0.4em; color: var(--muted); margin-top: 12px;
+}
+.hero-intro {
+  max-width: 680px; margin: 22px auto 0;
+  font-size: 13px; line-height: 2.1; color: var(--ink2); font-weight: 300;
+}
+.hero-divider {
+  display: flex; align-items: center; justify-content: center;
+  gap: 12px; margin-top: 28px;
+}
+.hero-divider::before,.hero-divider::after {
+  content: ''; height: 1px; width: 60px;
+}
+.hero-divider::before { background: linear-gradient(to right, transparent, var(--gold2)); }
+.hero-divider::after { background: linear-gradient(to left, transparent, var(--gold2)); }
+.hero-divider i { font-style: normal; font-family: 'Zen Old Mincho', serif; font-size: 18px; color: var(--gold); }
+.stats-bar {
+  display: flex; justify-content: center; gap: 40px;
+  padding: 14px 24px; border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: rgba(255,255,255,0.35); flex-wrap: wrap;
+}
+.stat { text-align: center; }
+.stat-num {
+  font-family: 'Zen Old Mincho', serif; font-size: 24px;
+  font-weight: 700; color: var(--gold); line-height: 1;
+}
+.stat-label {
+  font-family: 'Shippori Mincho B1', serif; font-size: 10px;
+  letter-spacing: 0.25em; color: var(--muted); margin-top: 3px;
+}
+.main { max-width: 1440px; margin: 0 auto; padding: 36px 18px 80px; }
+.section-header {
+  display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px;
+}
+.section-header h2 {
+  font-family: 'Zen Old Mincho', serif; font-size: 18px;
+  font-weight: 700; letter-spacing: 0.1em;
+}
+.section-header .count {
+  font-family: 'Shippori Mincho B1', serif; font-size: 12px; color: var(--muted); letter-spacing: 0.2em;
+}
+.section-line { flex: 1; height: 1px; background: var(--border); }
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 3px;
+}
+.color-card {
+  cursor: pointer; background: white; position: relative;
+  transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s;
+  animation: fadeUp 0.5s both;
+}
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(16px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+.color-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 32px var(--shadow); z-index: 5;
+}
+.card-swatch { height: 155px; position: relative; overflow: hidden; }
+.card-swatch-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.45));
+  opacity: 0; transition: opacity 0.25s;
+  display: flex; align-items: flex-end; padding: 10px 12px;
+}
+.color-card:hover .card-swatch-overlay { opacity: 1; }
+.card-overlay-text {
+  font-family: 'Shippori Mincho B1', serif; font-size: 10px;
+  letter-spacing: 0.25em; color: rgba(255,255,255,0.9);
+}
+.card-era-badge {
+  position: absolute; top: 8px; right: 8px;
+  font-family: 'Shippori Mincho B1', serif; font-size: 9px; letter-spacing: 0.15em;
+  padding: 2px 7px; background: rgba(0,0,0,0.32); color: rgba(255,255,255,0.9);
+  border-radius: 10px;
+}
+.card-info {
+  padding: 11px 13px 13px; border: 1px solid var(--border);
+  border-top: none; background: var(--paper);
+}
+.card-name-row {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
+}
+.card-name-jp {
+  font-family: 'Zen Old Mincho', serif; font-size: 17px;
+  font-weight: 700; letter-spacing: 0.05em; line-height: 1;
+}
+.card-name-en {
+  font-family: 'Shippori Mincho B1', serif; font-size: 8px;
+  letter-spacing: 0.12em; color: var(--muted); text-transform: uppercase; flex-shrink: 0;
+}
+.card-reading {
+  font-family: 'Shippori Mincho B1', serif; font-size: 11px;
+  letter-spacing: 0.25em; color: var(--muted); margin-top: 3px; margin-bottom: 8px;
+}
+.card-codes { display: flex; gap: 5px; flex-wrap: wrap; }
+.code-chip {
+  font-family: 'Courier New', monospace; font-size: 10px;
+  letter-spacing: 0.04em; padding: 2px 6px; border-radius: 2px;
+  border: 1px solid var(--border); background: rgba(255,255,255,0.7);
+  color: var(--ink2); cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 3px;
+}
+.code-chip:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.code-chip-label {
+  font-size: 7px; letter-spacing: 0.15em;
+  font-family: 'Shippori Mincho B1', serif; opacity: 0.65;
+}
+/* MODAL */
+.overlay {
+  position: fixed; inset: 0; background: rgba(25,19,13,0.82);
+  z-index: 500; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  backdrop-filter: blur(6px); display: flex; align-items: center;
+  justify-content: center; padding: 20px;
+}
+.overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--paper); width: 100%; max-width: 580px;
+  max-height: 90vh; overflow-y: auto; scrollbar-width: thin;
+  transform: scale(0.93) translateY(24px);
+  transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  position: relative; border: 1px solid var(--border);
+}
+.overlay.open .modal { transform: scale(1) translateY(0); }
+.modal-swatch { height: 260px; position: relative; flex-shrink: 0; }
+.modal-swatch-gradient {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 30%, rgba(0,0,0,0.55));
+}
+.modal-swatch-info {
+  position: absolute; bottom: 0; left: 0; right: 0; padding: 18px 26px 20px;
+}
+.modal-name {
+  font-family: 'Zen Old Mincho', serif; font-size: 46px; font-weight: 900;
+  color: white; text-shadow: 0 2px 16px rgba(0,0,0,0.4); line-height: 1; letter-spacing: 0.05em;
+}
+.modal-name-en {
+  font-family: 'Shippori Mincho B1', serif; font-size: 12px; letter-spacing: 0.45em;
+  color: rgba(255,255,255,0.8); margin-top: 5px; text-transform: uppercase;
+}
+.modal-reading {
+  font-family: 'Shippori Mincho B1', serif; font-size: 11px; letter-spacing: 0.4em;
+  color: rgba(255,255,255,0.7); margin-top: 2px;
+}
+.modal-close {
+  position: absolute; top: 13px; right: 13px;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(0,0,0,0.35); border: none; color: white; font-size: 15px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  z-index: 10; transition: background 0.2s;
+}
+.modal-close:hover { background: rgba(0,0,0,0.6); }
+.modal-body { padding: 22px 26px 26px; }
+.modal-codes-row {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 9px; margin-bottom: 22px; padding-bottom: 22px; border-bottom: 1px solid var(--border);
+}
+.modal-code-block {
+  text-align: center; padding: 9px 8px; border: 1px solid var(--border);
+  background: rgba(255,255,255,0.6); cursor: pointer; transition: all 0.2s; border-radius: 2px;
+}
+.modal-code-block:hover { background: var(--ink); border-color: var(--ink); }
+.modal-code-block:hover .mcb-label,
+.modal-code-block:hover .mcb-val { color: white; }
+.mcb-label {
+  font-family: 'Shippori Mincho B1', serif; font-size: 9px;
+  letter-spacing: 0.4em; color: var(--muted); text-transform: uppercase; margin-bottom: 4px;
+}
+.mcb-val { font-family: 'Courier New', monospace; font-size: 11px; color: var(--ink); font-weight: bold; }
+.mcb-val.copied-flash { color: #3a8a50 !important; }
+.modal-section { margin-bottom: 18px; }
+.modal-section-title {
+  font-family: 'Shippori Mincho B1', serif; font-size: 10px; letter-spacing: 0.5em;
+  color: var(--gold); text-transform: uppercase; margin-bottom: 8px;
+  display: flex; align-items: center; gap: 10px;
+}
+.modal-section-title::after { content: ''; flex: 1; height: 1px; background: rgba(160,130,90,0.3); }
+.modal-section p {
+  font-family: 'Noto Serif JP', serif; font-size: 13px;
+  line-height: 2.1; color: var(--ink2); font-weight: 300;
+}
+.modal-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.modal-tag {
+  font-family: 'Shippori Mincho B1', serif; font-size: 11px; letter-spacing: 0.15em;
+  padding: 3px 10px; border: 1px solid var(--border); color: var(--muted); border-radius: 2px;
+}
+.no-results {
+  grid-column: 1/-1; padding: 80px 20px; text-align: center;
+  font-family: 'Shippori Mincho B1', serif; font-size: 16px;
+  letter-spacing: 0.3em; color: var(--muted);
+}
+.toast {
+  position: fixed; bottom: 28px; left: 50%;
+  transform: translateX(-50%) translateY(60px);
+  background: var(--ink); color: var(--paper);
+  font-family: 'Shippori Mincho B1', serif; font-size: 12px;
+  letter-spacing: 0.2em; padding: 10px 24px; z-index: 9999;
+  pointer-events: none; transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  border-radius: 2px; white-space: nowrap;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+footer {
+  border-top: 1px solid var(--border); padding: 28px 24px; text-align: center;
+}
+footer p {
+  font-family: 'Shippori Mincho B1', serif; font-size: 11px;
+  letter-spacing: 0.3em; color: var(--muted); line-height: 2;
+}
+footer em { font-style: normal; color: var(--gold); }
+@media (max-width: 640px) {
+  .nav-logo span { display: none; }
+  .nav-cats { display: none; }
+  .color-grid { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); }
+  .modal-codes-row { grid-template-columns: repeat(2, 1fr); }
+  .modal-name { font-size: 34px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">伝統色のいろは <span>Traditional Colors of Japan</span></div>
+  <div class="nav-cats" id="navCats">
+    <button class="nav-cat active" data-cat="all">すべて</button>
+    <button class="nav-cat" data-cat="赤">赤系</button>
+    <button class="nav-cat" data-cat="茶">茶系</button>
+    <button class="nav-cat" data-cat="黄">黄系</button>
+    <button class="nav-cat" data-cat="緑">緑系</button>
+    <button class="nav-cat" data-cat="青">青系</button>
+    <button class="nav-cat" data-cat="紫">紫系</button>
+    <button class="nav-cat" data-cat="白黒">黒白系</button>
+  </div>
+  <div class="nav-search">
+    <span class="nav-search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="色名・読み・HEXで検索…">
+  </div>
+</nav>
+
+<section class="hero">
+  <h1 class="hero-title">日本の色・和色</h1>
+  <p class="hero-sub">Japanese Traditional Colors — Wa-iro</p>
+  <div class="hero-divider"><i>❧</i></div>
+  <p class="hero-intro">
+    四季の移ろいの中に美の心を生み出した様々な伝統色。日本では古来より暮らしの中に多彩な色合いを取り入れ、繊細な色の世界を見出し、その豊かな情趣を愛でてきました。歴史の流れの中でつけられた和の色は、名前も美しく風雅です。日本古来より伝わる色【和色】をカラーコードとともに伝統的な呼び名、歴史、由来を添えて掲載しています。
+  </p>
+</section>
+
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num" id="totalCount">—</div><div class="stat-label">掲載色数</div></div>
+  <div class="stat"><div class="stat-num">7</div><div class="stat-label">色の系統</div></div>
+  <div class="stat"><div class="stat-num">HEX</div><div class="stat-label">カラーコード</div></div>
+  <div class="stat"><div class="stat-num">RGB</div><div class="stat-label">カラーコード</div></div>
+  <div class="stat"><div class="stat-num">CMYK</div><div class="stat-label">カラーコード</div></div>
+</div>
+
+<main class="main">
+  <div class="section-header">
+    <h2>伝統色一覧</h2>
+    <span class="count" id="showCount"></span>
+    <div class="section-line"></div>
+  </div>
+  <div class="color-grid" id="colorGrid"></div>
+</main>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-swatch" id="modalSwatch">
+      <div class="modal-swatch-gradient"></div>
+      <div class="modal-swatch-info">
+        <div class="modal-name" id="mName"></div>
+        <div class="modal-name-en" id="mNameEn"></div>
+        <div class="modal-reading" id="mReading"></div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-codes-row" id="mCodes"></div>
+      <div class="modal-section">
+        <div class="modal-section-title">名前の由来・歴史</div>
+        <p id="mOrigin"></p>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">色の説明</div>
+        <p id="mDesc"></p>
+      </div>
+      <div class="modal-tags" id="mTags"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+  <p>
+    <em>伝統色のいろは</em> — 日本の美意識を、色で伝える<br>
+    Japanese Traditional Colors · Wa-iro Encyclopedia<br>
+    色名・由来・HEX / RGB / CMYK カラーコードを掲載
+  </p>
+</footer>
+
+<script>
+const COLORS = [
+  // 赤系
+  {name:"紅色",en:"Beni-iro",reading:"べにいろ",hex:"#C0392B",rgb:"192, 57, 43",cmyk:"0, 70, 78, 25",cat:"赤",era:"平安",
+   origin:"「紅（べに）」は紅花（べにばな）の花びらから抽出した染料の色名。紅花染めは奈良時代に中国から伝来し、平安時代には宮廷で最も珍重される染色のひとつとなった。藤原氏が好んだとされる高貴な赤。",
+   desc:"鮮やかで深みのある赤。紅花（safflower）の天然染料から生まれた色で、古来より慶事の色・高貴の色とされてきた。"},
+  {name:"朱色",en:"Shu-iro",reading:"しゅいろ",hex:"#E05A35",rgb:"224, 90, 53",cmyk:"0, 60, 76, 12",cat:"赤",era:"古代",
+   origin:"「朱（しゅ）」は水銀と硫黄の化合物である辰砂（しんしゃ）または鉛丹から採れる顔料の名前。縄文時代から用いられた最古の顔料のひとつで、神社の鳥居や漆器にも使用される。",
+   desc:"橙みを帯びた鮮やかな赤。古来から魔除けや神聖の象徴として用いられ、神社建築・漆芸の基本色となった。"},
+  {name:"臙脂色",en:"Enji-iro",reading:"えんじいろ",hex:"#9B1D26",rgb:"155, 29, 38",cmyk:"0, 81, 75, 39",cat:"赤",era:"江戸",
+   origin:"中国語「燕脂（えんじ）」を語源とする。コチニール（カイガラムシ）や紫根などの染料で染められた深紅色で、西方の交易を通じて日本に伝わった色名。",
+   desc:"暗く深みのある赤紫。成熟した品格を感じさせる色で、和装の帯・振袖の差し色として現代でも多用される。"},
+  {name:"茜色",en:"Akane-iro",reading:"あかねいろ",hex:"#BE3D23",rgb:"190, 61, 35",cmyk:"0, 68, 82, 25",cat:"赤",era:"奈良",
+   origin:"アカネ科の植物「茜（あかね）」の根から作る染料の色。万葉集にも「茜さす紫野行き標野行き」と詠まれ、日本最古の染料のひとつとして知られる。",
+   desc:"夕焼け空のような深みある赤橙。大地から生まれた自然の赤で、大らかな生命力と温もりを感じさせる色。"},
+  {name:"緋色",en:"Hi-iro",reading:"ひいろ",hex:"#CF2929",rgb:"207, 41, 41",cmyk:"0, 80, 80, 19",cat:"赤",era:"奈良",
+   origin:"「緋（ひ）」は鮮やかな赤を表す古語。茜染めを重ねた鮮烈な赤で、奈良時代から宮廷装束の最高位の色として用いられた。武士の鎧にも用いられた。",
+   desc:"鮮烈で輝くような赤。高位の象徴であり、武士の鎧にも用いられた力強い赤。「緋色の陣羽織」などの表現にも残る。"},
+  {name:"桜色",en:"Sakura-iro",reading:"さくらいろ",hex:"#FDDCE1",rgb:"253, 220, 225",cmyk:"0, 13, 11, 1",cat:"赤",era:"平安",
+   origin:"日本を代表する花・桜の花びらの淡い色から。平安時代に「花」といえば桜を指し、その淡いピンクは日本美の象徴として詩歌に詠まれ続けた。",
+   desc:"淡く儚い白みがかったピンク。桜の花びらのような透明感ある色で、春の訪れと日本の美意識を体現する。"},
+  {name:"桃色",en:"Momo-iro",reading:"ももいろ",hex:"#F6AEB3",rgb:"246, 174, 179",cmyk:"0, 29, 27, 4",cat:"赤",era:"平安",
+   origin:"モモ（桃）の花びらの色から命名。中国では桃は邪気を払う霊木とされ、日本でも雛祭りに桃の花を飾る慣習があることから、祝いの色として定着した。",
+   desc:"柔らかく温かみのあるピンク。桃の花を想起させる愛らしい色で、可愛らしさや若さ・幸福を象徴する。"},
+  {name:"珊瑚色",en:"Sango-iro",reading:"さんごいろ",hex:"#F08080",rgb:"240, 128, 128",cmyk:"0, 47, 47, 6",cat:"赤",era:"江戸",
+   origin:"南海の珊瑚礁に棲む珊瑚虫が分泌する炭酸カルシウムからなる「珊瑚」の色から。赤珊瑚は古来より宝石として珍重され、江戸時代には色名として定着した。",
+   desc:"暖かみのあるオレンジ系の赤。海から生まれた宝石の美しさを色名に映した、華やかで上品な色。"},
+  {name:"今様色",en:"Imayou-iro",reading:"いまよういろ",hex:"#D85080",rgb:"216, 80, 128",cmyk:"0, 63, 41, 15",cat:"赤",era:"平安",
+   origin:"「今様（いまよう）」とは「現代風・流行の」という意味。平安時代中期に流行した紅花染めの明るい紅色で、当時の若者たちに特に人気を博した色。",
+   desc:"明るく華やかな紅赤。平安の流行色として若い女性に愛された色で、その名の通り「今風の洗練さ」を持つ。"},
+  {name:"鴇色",en:"Toki-iro",reading:"ときいろ",hex:"#F0A0A0",rgb:"240, 160, 160",cmyk:"0, 33, 33, 6",cat:"赤",era:"江戸",
+   origin:"特別天然記念物の「朱鷺（とき）」の羽の内側の淡い紅色から。朱鷺は日本の固有種で、その繊細な羽色は江戸時代から色名として残されてきた。",
+   desc:"透明感のある淡い紅桃色。朱鷺の羽の色を由来とする、儚げで繊細な美しさを持つ日本固有の色名。"},
+  // 茶系
+  {name:"茶色",en:"Cha-iro",reading:"ちゃいろ",hex:"#855239",rgb:"133, 82, 57",cmyk:"0, 38, 57, 48",cat:"茶",era:"江戸",
+   origin:"「茶（ちゃ）」はお茶の色に由来する。江戸時代に茶の湯文化が庶民に広まると、茶道具や茶室の色合いが日本人の美意識に深く浸透し、「茶色」は広く使われる色名となった。",
+   desc:"温かみのある赤みがかった褐色。日本人が最も親しむ色のひとつで、大地や木材の自然な色合いを表す。"},
+  {name:"栗色",en:"Kuri-iro",reading:"くりいろ",hex:"#7B3F00",rgb:"123, 63, 0",cmyk:"0, 49, 100, 52",cat:"茶",era:"平安",
+   origin:"秋の恵み・クリの果実の皮の色から。栗は縄文時代から食されていた日本古来の食物であり、その深い茶色が自然な色名として定着した。",
+   desc:"深く温かみのある濃い茶色。秋の山の豊かさを象徴する色で、渋みの中に温もりが感じられる自然の色。"},
+  {name:"鳶色",en:"Tobi-iro",reading:"とびいろ",hex:"#7B4226",rgb:"123, 66, 38",cmyk:"0, 46, 69, 52",cat:"茶",era:"江戸",
+   origin:"猛禽類の「鳶（トビ）」の羽の色から。鳶は江戸の空を舞う身近な鳥で、江戸の男性を中心に「粋」な色として愛された。「鳶職」はこの色の着物を好んで着用した。",
+   desc:"赤みを帯びた深い茶色。江戸の粋を体現する色で、力強さと渋みが共存する男性的な色合い。"},
+  {name:"煤竹色",en:"Susutake-iro",reading:"すすたけいろ",hex:"#6B4423",rgb:"107, 68, 35",cmyk:"0, 36, 67, 58",cat:"茶",era:"江戸",
+   origin:"囲炉裏の煤で長年燻された竹の色から。数十年以上かけて煙に燻された竹は深い飴色になり、茶道の棚や花入れとして珍重された。千利休が好んだとされる色。",
+   desc:"深い飴色を帯びた褐色。年月と煙が作り出す自然の色で、侘び・寂びの美意識を体現する格調ある茶色。"},
+  {name:"利休色",en:"Rikyu-iro",reading:"りきゅういろ",hex:"#8F8A6B",rgb:"143, 138, 107",cmyk:"0, 3, 25, 44",cat:"茶",era:"江戸",
+   origin:"茶の湯を大成した千利休（1522〜1591）の名を冠する色。利休が好んだ「わびさび」の精神を象徴する、枯淡な緑みがかった灰色として後世に名づけられた。",
+   desc:"くすんだ緑灰色。茶道「侘び・寂び」の精神を色で表したような、深い静けさと成熟した品格を持つ色。"},
+  {name:"鼠色",en:"Nezumi-iro",reading:"ねずみいろ",hex:"#808080",rgb:"128, 128, 128",cmyk:"0, 0, 0, 50",cat:"茶",era:"江戸",
+   origin:"ネズミの体毛の色から。江戸時代に庶民は華やかな色の着用を制限され、微妙な鼠色・茶色系の色の違いを楽しむ文化が生まれた。「四十八茶百鼠」の文化の中心的存在。",
+   desc:"中間の灰色。「四十八茶百鼠」と呼ばれる江戸の色文化の中心で、庶民の美意識と洗練を体現する色。"},
+  {name:"銀鼠",en:"Ginnezumi",reading:"ぎんねずみ",hex:"#AAAAAA",rgb:"170, 170, 170",cmyk:"0, 0, 0, 33",cat:"茶",era:"江戸",
+   origin:"「銀色がかった鼠色」という意味の名称。江戸時代「四十八茶百鼠」の流行の中で生まれた洗練された色名のひとつ。銀のような光沢感ある上品な灰色を指す。",
+   desc:"明るく品のある灰色。銀の光沢を感じさせる上品な色調で、江戸期の粋な美意識を反映した都会的な色。"},
+  {name:"焦茶",en:"Kogecha",reading:"こげちゃ",hex:"#3D1C02",rgb:"61, 28, 2",cmyk:"0, 54, 97, 76",cat:"茶",era:"江戸",
+   origin:"物が焦げた際の茶色を表す色名。醤油や食材が焦げた時のような深い暗褐色で、江戸庶民の素朴な生活の色から命名された実用的な色名。",
+   desc:"極めて深い暗褐色。焼け焦げた木炭のような色合いで、重厚な存在感と落ち着きを感じさせる日本の深色。"},
+  {name:"黄土色",en:"Odo-iro",reading:"おうどいろ",hex:"#C8A036",rgb:"200, 160, 54",cmyk:"0, 20, 73, 22",cat:"茶",era:"古代",
+   origin:"酸化鉄を含む天然の黄色い土「黄土（おうど）」の色。古代から顔料として使用された最古の色素のひとつで、日本でも縄文・弥生時代から使われた。",
+   desc:"黄みを帯びた温かい茶色。大地の土そのものの色で、素朴な自然の温もりと日本の大地を感じさせる色。"},
+  {name:"飴色",en:"Ame-iro",reading:"あめいろ",hex:"#D0921A",rgb:"208, 146, 26",cmyk:"0, 30, 88, 18",cat:"茶",era:"江戸",
+   origin:"麦芽糖から作る水飴の色から。日本では奈良時代から水飴が作られており、その透明感ある黄茶色が色名として定着。古材や漆器の経年変化の美しさを表す際にも使われる。",
+   desc:"透明感のある黄みがかった茶色。水飴のような艶やかさがあり、古材や漆器の経年の美しさを想起させる。"},
+  // 黄系
+  {name:"山吹色",en:"Yamabuki-iro",reading:"やまぶきいろ",hex:"#F0A500",rgb:"240, 165, 0",cmyk:"0, 31, 100, 6",cat:"黄",era:"平安",
+   origin:"バラ科の低木「山吹（ヤマブキ）」の花の色から。平安時代から歌に詠まれた身近な花で、「七重八重花は咲けども山吹の実のひとつだになきぞかなしき」（太田道灌の逸話）でも名高い。",
+   desc:"明るく輝く黄金色。山吹の花を想起させる活力ある色で、江戸時代には小判の色と重ねられ富と繁栄を象徴した。"},
+  {name:"黄色",en:"Ki-iro",reading:"きいろ",hex:"#F0D000",rgb:"240, 208, 0",cmyk:"0, 13, 100, 6",cat:"黄",era:"古代",
+   origin:"「黄（き）」は古来からの日本語で黄色を表す語。五行説では「土」に対応する色で、天皇の装束にも用いられた。日本語の基本色名のひとつ。",
+   desc:"純粋で明るい黄色。日本語の基本色名であり、太陽の光や輝きを象徴する、希望と活力にあふれた色。"},
+  {name:"菜の花色",en:"Nanohana-iro",reading:"なのはないろ",hex:"#F5D800",rgb:"245, 216, 0",cmyk:"0, 12, 100, 4",cat:"黄",era:"江戸",
+   origin:"春の野に黄色い花を咲かせる菜の花（アブラナ）の色から。江戸時代に菜種油が広く使われるようになり、菜の花が身近な植物となって色名も定着した。",
+   desc:"明るく爽やかな黄色。一面に広がる菜の花畑を思わせる、春の訪れを告げる清新で明るい黄色。"},
+  {name:"蒲公英色",en:"Tanpopo-iro",reading:"たんぽぽいろ",hex:"#F5C518",rgb:"245, 197, 24",cmyk:"0, 20, 90, 4",cat:"黄",era:"近代",
+   origin:"春の野に咲くタンポポの花びらの色から。タンポポは日本全国に自生し、万人に親しまれる野草。明治以降に欧米の色彩概念が導入される中で色名として定着した。",
+   desc:"明るく温かみのある黄色。身近な野の花・タンポポを由来とする、親しみやすく元気な印象の黄色。"},
+  {name:"黄金色",en:"Kogane-iro",reading:"こがねいろ",hex:"#D4A017",rgb:"212, 160, 23",cmyk:"0, 25, 89, 17",cat:"黄",era:"平安",
+   origin:"「黄金（こがね）」は古くから日本で最高の価値とされた金の色。秋の稔った稲穂の色とも重なり、豊かさと繁栄の象徴として万葉集の時代から使われてきた色名。",
+   desc:"豊かに輝く金色。稲穂が実る秋の豊饒さと金の輝きを表す、格調高く荘厳な伝統色。"},
+  {name:"柿色",en:"Kaki-iro",reading:"かきいろ",hex:"#EC6D2D",rgb:"236, 109, 45",cmyk:"0, 54, 81, 7",cat:"黄",era:"江戸",
+   origin:"秋に熟す柿の実の色から命名。柿は日本原産の果物で、平安時代から食用とされてきた。その鮮やかな橙赤色は「秋の色」として日本人に深く刻まれている。",
+   desc:"温かみのある橙赤色。秋の実りを象徴する柿の色は、日本の秋の景色を凝縮したような色彩。"},
+  {name:"蜜柑色",en:"Mikan-iro",reading:"みかんいろ",hex:"#F47A1F",rgb:"244, 122, 31",cmyk:"0, 50, 87, 4",cat:"黄",era:"江戸",
+   origin:"温州蜜柑の果皮の色から。みかんは江戸時代以降に庶民の間に広く普及し、その鮮やかな橙色は身近な色名として定着した。",
+   desc:"鮮やかな橙色。ミカンの皮の色を由来とし、明るく陽気な印象を与える暖かい色。"},
+  {name:"山吹茶",en:"Yamabukicha",reading:"やまぶきちゃ",hex:"#C88C00",rgb:"200, 140, 0",cmyk:"0, 30, 100, 22",cat:"黄",era:"江戸",
+   origin:"山吹色に茶みを加えた複合色名。江戸時代に「四十八茶」の流行の中で生まれた色のひとつで、山吹の花色よりも落ち着きのある茶がかった黄色を指す。",
+   desc:"山吹色よりも渋みを帯びた黄茶色。江戸の洗練された感性から生まれた、上品で落ち着きのある黄系の伝統色。"},
+  {name:"芥子色",en:"Karashi-iro",reading:"からしいろ",hex:"#C8A200",rgb:"200, 162, 0",cmyk:"0, 19, 100, 22",cat:"黄",era:"江戸",
+   origin:"「芥子（からし）」はカラシナの種子から作る香辛料の色から。食卓の身近な色として親しまれ、江戸時代の染物にも多く用いられた渋みのある黄色。",
+   desc:"くすみがかった黄色。芥子の色を由来とする落ち着いた黄色で、和服の渋い色合いによく用いられる。"},
+  {name:"向日葵色",en:"Himawari-iro",reading:"ひまわりいろ",hex:"#FCCA00",rgb:"252, 202, 0",cmyk:"0, 20, 100, 1",cat:"黄",era:"近代",
+   origin:"夏に大輪の花を咲かせるヒマワリの花びらの色から。ヒマワリは南米原産で日本には江戸時代に渡来したが、色名として定着したのは明治以降とされる。",
+   desc:"太陽のように輝く鮮やかな黄色。ヒマワリの花の明るさを色で表した、夏の活力と喜びを象徴する色。"},
+  // 緑系
+  {name:"萌黄色",en:"Moegi-iro",reading:"もえぎいろ",hex:"#7CBA59",rgb:"124, 186, 89",cmyk:"33, 0, 52, 27",cat:"緑",era:"平安",
+   origin:"春に「萌え出る（芽吹く）黄緑色の若葉」の色から。平安時代の公家装束の重要な色で、「萌え出ずる春草の萌黄色」と詩歌に詠まれた。新選組の羽織の色としても有名。",
+   desc:"春の若葉のような鮮やかな黄緑。生命の萌吹きを表す色で、新しい始まりと躍動する活力を象徴する。"},
+  {name:"若葉色",en:"Wakaba-iro",reading:"わかばいろ",hex:"#90C060",rgb:"144, 192, 96",cmyk:"25, 0, 50, 25",cat:"緑",era:"平安",
+   origin:"春に展開したばかりの若い葉の色から命名。万葉集にも若葉の色は詠まれており、生命力に満ちた初夏の瑞々しさを表す色名として長く使われてきた。",
+   desc:"柔らかく明るい黄緑。展開したばかりの若葉が持つ透明感と生命の輝きを色で表した、清新な緑色。"},
+  {name:"千歳緑",en:"Chitose-midori",reading:"ちとせみどり",hex:"#3E6841",rgb:"62, 104, 65",cmyk:"40, 0, 37, 59",cat:"緑",era:"平安",
+   origin:"「千歳（ちとせ）」は千年・永遠を意味し、常緑樹の松が千年変わらぬ緑を保つことから命名された。松・竹・梅を象徴する色のひとつで、長寿と不変を表す吉祥色。",
+   desc:"深く落ち着いた常緑色。松のような変わらぬ緑を持つ常緑樹を象徴し、長寿・永続・不変を意味する格調ある色。"},
+  {name:"松葉色",en:"Matsuba-iro",reading:"まつばいろ",hex:"#4E6E58",rgb:"78, 110, 88",cmyk:"29, 0, 20, 57",cat:"緑",era:"江戸",
+   origin:"松の細い葉の色から。松は古来より長寿・吉祥の木として愛され、正月の松飾りにも用いられる。その葉の灰みを帯びた深い緑が色名として江戸期に定着した。",
+   desc:"灰みを帯びた深い緑。松の葉の色で、年輪と風格を感じさせる渋い緑色。和の庭園・松林を象徴する色彩。"},
+  {name:"青竹色",en:"Aotake-iro",reading:"あおたけいろ",hex:"#5BA08A",rgb:"91, 160, 138",cmyk:"43, 0, 14, 37",cat:"緑",era:"江戸",
+   origin:"青々とした竹の茎の色から。竹は「歳寒三友」（松・竹・梅）のひとつとして吉祥のシンボルとされ、その清々しい青緑色が江戸時代に色名として定着した。",
+   desc:"清々しい青みがかった緑。竹林の爽やかさを表す色で、節度ある清潔感と凛とした潔さを感じさせる。"},
+  {name:"若竹色",en:"Wakatake-iro",reading:"わかたけいろ",hex:"#6CBB8C",rgb:"108, 187, 140",cmyk:"42, 0, 25, 27",cat:"緑",era:"江戸",
+   origin:"春に生え出た柔らかい若い竹の色から。まだ青々とした鮮やかな緑色の若竹を指し、フレッシュな生命力にあふれる色として親しまれた。",
+   desc:"明るく鮮やかな青緑。生命力にあふれた若竹の色で、清新な明るさと成長の希望を感じさせる色。"},
+  {name:"苔色",en:"Koke-iro",reading:"こけいろ",hex:"#6B7C3D",rgb:"107, 124, 61",cmyk:"14, 0, 51, 51",cat:"緑",era:"江戸",
+   origin:"苔（コケ）植物の色から。古寺の石畳や庭石に静かに生育する苔の色は、日本庭園の象徴的な色として茶道・枯山水の美意識と深く結びついている。",
+   desc:"落ち着いた黄みがかった緑。苔むした古寺や庭石の風景を思わせる、侘び・寂びを感じさせる緑色。"},
+  {name:"草色",en:"Kusa-iro",reading:"くさいろ",hex:"#7B9B54",rgb:"123, 155, 84",cmyk:"21, 0, 46, 39",cat:"緑",era:"平安",
+   origin:"野原の草の色をそのまま表した色名。万葉集にも草の色は詠まれており、日本人が最も身近に感じてきた自然の緑色として長く使われてきた。",
+   desc:"野原の草を思わせる自然な緑色。大地に根ざした生命力と素朴さを感じる、日本の原風景を体現する色。"},
+  {name:"深緑",en:"Fuka-midori",reading:"ふかみどり",hex:"#006400",rgb:"0, 100, 0",cmyk:"100, 0, 100, 61",cat:"緑",era:"平安",
+   origin:"「深い緑」という意味そのままの色名。古来より日本の山々を覆う常緑樹の濃い緑を指す語で、豊かな自然の象徴として詩歌に多く詠まれてきた。",
+   desc:"深く豊かな緑色。日本の山深い森の色で、力強い生命力と静かな威厳を感じさせる濃密な緑。"},
+  {name:"鶸色",en:"Hiwa-iro",reading:"ひわいろ",hex:"#C5CC44",rgb:"197, 204, 68",cmyk:"3, 0, 67, 20",cat:"緑",era:"江戸",
+   origin:"野鳥の「鶸（ひわ）」の羽の色から。スズメ目アトリ科の小鳥の鮮やかな黄緑色の羽を由来とし、自然界の生き生きとした黄緑を表す色名として江戸期に定着した。",
+   desc:"鮮やかで明るい黄緑。小鳥・鶸の羽色を由来とする、生き生きとした自然の活力を感じさせる色。"},
+  // 青系
+  {name:"藍色",en:"Ai-iro",reading:"あいいろ",hex:"#004C71",rgb:"0, 76, 113",cmyk:"100, 33, 0, 56",cat:"青",era:"江戸",
+   origin:"タデアイの葉から作る染料「藍（あい）」の色。藍染めは青色染料として最古のものの一つで、江戸時代には手ぬぐいや暖簾・浴衣など庶民の衣服に多用された。歌川広重ら絵師も多用し「ジャパン・ブルー」として世界に知られる。",
+   desc:"深く澄んだ青。日本を代表する伝統色で、庶民に広まった日本の象徴的な色。外国では「ジャパン・ブルー」とも呼ばれた。"},
+  {name:"紺色",en:"Kon-iro",reading:"こんいろ",hex:"#1A237E",rgb:"26, 35, 126",cmyk:"79, 72, 0, 51",cat:"青",era:"平安",
+   origin:"「紺（こん）」は深く濃い藍色を指す語。藍を何度も重ね染めして作る濃い青で、平安時代の位袍（いほう）にも用いられた格式ある色。武士の装束にも多く用いられた。",
+   desc:"深く濃い青紺。藍を幾重にも重ねた色で、誠実さや落ち着き・信頼を象徴する、日本の定番の格調ある青。"},
+  {name:"浅葱色",en:"Asagi-iro",reading:"あさぎいろ",hex:"#48AFBD",rgb:"72, 175, 189",cmyk:"62, 7, 0, 26",cat:"青",era:"平安",
+   origin:"「浅葱（あさつき）」という葱の若葉の色から。薄く淡い藍色で、新選組の羽織の色として特に有名。平安時代から若者の色として親しまれ、浮世絵にも多用された。",
+   desc:"薄く爽やかな青緑。若い葱の葉のような清新な色で、江戸時代には若者の粋を体現する色として愛された。"},
+  {name:"縹色",en:"Hanada-iro",reading:"はなだいろ",hex:"#4D8FAC",rgb:"77, 143, 172",cmyk:"55, 17, 0, 33",cat:"青",era:"奈良",
+   origin:"「縹（はなだ）」はハスの花を意味し、藍染めの段階を表す色名のひとつ。平安時代から使われる古い色名で、奈良時代の官人の位袍の色にも使われた。",
+   desc:"中程度の明るい青。藍染めの段階色のひとつで、平安装束の重ね着（かさねの色目）にも用いられた格調ある青色。"},
+  {name:"瑠璃色",en:"Ruri-iro",reading:"るりいろ",hex:"#1B48AC",rgb:"27, 72, 172",cmyk:"84, 58, 0, 33",cat:"青",era:"奈良",
+   origin:"宝石の「瑠璃（るり）」＝ラピスラズリの深い青から。仏教伝来とともに「七宝」のひとつとして日本に伝わり、仏像・仏具の装飾に用いられた神聖な青。",
+   desc:"深く透明感のある鮮やかな青。古代インドから仏教を通じて伝わった宝石の色で、荘厳さと神聖さを帯びた色。"},
+  {name:"水色",en:"Mizu-iro",reading:"みずいろ",hex:"#87CEEB",rgb:"135, 206, 235",cmyk:"43, 12, 0, 8",cat:"青",era:"江戸",
+   origin:"澄んだ水の色をそのまま色名にした語。江戸時代から庶民に親しまれた明るく爽やかな薄い青で、日本人が最も親しむ青色のひとつ。",
+   desc:"透き通るような淡い青。清水の色を表し、清潔感と爽やかさを感じさせる、日本人に最も親しみ深い青色のひとつ。"},
+  {name:"空色",en:"Sora-iro",reading:"そらいろ",hex:"#87CEFA",rgb:"135, 206, 250",cmyk:"46, 18, 0, 2",cat:"青",era:"平安",
+   origin:"晴れた日の青空の色そのまま。万葉の昔から「大空」の色として歌に詠まれ、日本人に親しまれてきた普遍的な色名。",
+   desc:"澄んだ青空のような明るい青。日本の晴天を思わせる希望と広がりを感じさせる色で、すがすがしい開放感がある。"},
+  {name:"群青色",en:"Gunjou-iro",reading:"ぐんじょういろ",hex:"#1E3F8F",rgb:"30, 63, 143",cmyk:"79, 56, 0, 44",cat:"青",era:"奈良",
+   origin:"ラピスラズリ（瑠璃）を粉砕して作る青色顔料「群青（ぐんじょう）」の色から。日本画の絵具として奈良時代から使用され、山水画や仏画に多用された最重要の顔料色のひとつ。",
+   desc:"深く力強い青。日本画の絵具・群青から生まれた色で、深海や夜空のような神秘的な深みを持つ格調ある青色。"},
+  {name:"新橋色",en:"Shinbashi-iro",reading:"しんばしいろ",hex:"#0089A7",rgb:"0, 137, 167",cmyk:"100, 18, 0, 35",cat:"青",era:"明治",
+   origin:"明治時代に開通した新橋〜横浜間の鉄道にちなむとされる色名。鮮やかなターコイズブルーは文明開化とともに流行し、芸者・花柳界の女性に特に好まれた「粋」の色。",
+   desc:"鮮やかなターコイズブルー。文明開化の明治時代に流行した色で、モダンで洗練された印象を持つ日本近代の粋色。"},
+  {name:"藍白",en:"Aijiro",reading:"あいじろ",hex:"#D5E9EF",rgb:"213, 233, 239",cmyk:"11, 3, 0, 6",cat:"青",era:"江戸",
+   origin:"藍染めの最も薄い段階の色で、ほとんど白に近い淡い青。「甕のぞき（かめのぞき）」とも呼ばれ、藍染めの甕を一度だけくぐらせたほど薄い色を指す雅な色名。",
+   desc:"ほぼ白に近い淡い青。藍染めの最も薄い段階の色で、透明感と清潔感を持つ繊細で上品な色合い。"},
+  // 紫系
+  {name:"紫",en:"Murasaki",reading:"むらさき",hex:"#6A0572",rgb:"106, 5, 114",cmyk:"7, 96, 0, 55",cat:"紫",era:"古代",
+   origin:"「紫（むらさき）」はムラサキ草（紫草）の根から取れる染料の色。聖徳太子の冠位十二階（603年）で最高位の色とされて以来、「高貴の色」の代名詞となり、天皇・皇族しか着用が許されなかった。",
+   desc:"深く気高い紫。日本で古来最も高貴な色とされ、天皇・高僧のみに許された格別の色。「源氏物語」の紫の上にもその名が用いられた。"},
+  {name:"江戸紫",en:"Edo-murasaki",reading:"えどむらさき",hex:"#7B3F8C",rgb:"123, 63, 140",cmyk:"12, 55, 0, 45",cat:"紫",era:"江戸",
+   origin:"江戸時代に武蔵野産の紫草で染めた色。古代の「紫」が貴族の色であったのに対し、江戸紫は庶民・武士も親しんだ色で、浮世絵や歌舞伎の衣装にも多用された「粋」の紫。",
+   desc:"赤みの強い深い紫。江戸の文化・芸術を彩った色で、都会的な洗練と「粋（いき）」の精神を体現する。"},
+  {name:"藤色",en:"Fuji-iro",reading:"ふじいろ",hex:"#9999CC",rgb:"153, 153, 204",cmyk:"25, 25, 0, 20",cat:"紫",era:"平安",
+   origin:"フジの花の薄紫色から。藤原氏の家紋「下がり藤」にも用いられ、平安時代から貴族文化を象徴する優雅な色として愛された。源氏物語にも藤の色は多く登場する。",
+   desc:"淡く優雅な青紫。垂れ下がる藤の花房を想起させる、平安の雅を感じさせる上品で繊細な紫色。"},
+  {name:"菫色",en:"Sumire-iro",reading:"すみれいろ",hex:"#7B6FAB",rgb:"123, 111, 171",cmyk:"28, 35, 0, 33",cat:"紫",era:"江戸",
+   origin:"春の野に咲くスミレの花びらの色から。可憐な野草・菫は古くから日本人に愛され、その清楚な紫が色名として定着。スミレは「春告草」とも呼ばれ、春の象徴の花。",
+   desc:"柔らかく上品な青紫。春の野草・菫の花の可憐さを色に映した、清楚で優しい紫色。季節の移ろいを感じる色。"},
+  {name:"牡丹",en:"Botan",reading:"ぼたん",hex:"#AD5D84",rgb:"173, 93, 132",cmyk:"0, 46, 24, 32",cat:"紫",era:"江戸",
+   origin:"「花の王」と称される牡丹の花びらの色から。中国から渡来した豪華な花で、「立てば芍薬、座れば牡丹、歩く姿は百合の花」という慣用句でも象徴される艶やかな色。",
+   desc:"艶やかな赤紫色。「百花の王」牡丹の花びらを由来とする、華麗で女性的な色彩。豊かさと艶やかさを象徴する。"},
+  {name:"桔梗色",en:"Kikyo-iro",reading:"ききょういろ",hex:"#5B3FA0",rgb:"91, 63, 160",cmyk:"43, 61, 0, 37",cat:"紫",era:"平安",
+   origin:"秋の七草のひとつ・桔梗（キキョウ）の花の色から。桔梗は万葉の時代から愛され、武家の家紋にも多用された。明智光秀の家紋「桔梗紋」でも有名。",
+   desc:"深く澄んだ青紫。秋の七草・桔梗の花色で、凛とした清潔感と品位を感じさせる格調ある紫色。"},
+  {name:"紫苑色",en:"Shion-iro",reading:"しおんいろ",hex:"#8673C0",rgb:"134, 115, 192",cmyk:"30, 40, 0, 25",cat:"紫",era:"平安",
+   origin:"秋に薄紫の花を咲かせる「紫苑（しおん）」の花の色から。平安時代の重ね装束の色目にも用いられ、亡き人を忘れないための花として詩歌に詠まれた。",
+   desc:"青みの強い柔らかな紫。秋の野草・紫苑の花色で、平安装束の色目にも用いられた風雅で繊細な色彩。"},
+  {name:"竜胆色",en:"Rindo-iro",reading:"りんどういろ",hex:"#5060A0",rgb:"80, 96, 160",cmyk:"50, 40, 0, 37",cat:"紫",era:"平安",
+   origin:"秋の高山植物「竜胆（りんどう）」の花の色から。日本原産の竜胆は秋の終わりに深い青紫の花を咲かせ、万葉の時代から愛でられてきた。",
+   desc:"深みのある青紫色。高山の竜胆の花を由来とする、凛として澄んだ美しい紫色。"},
+  {name:"二藍",en:"Futaai",reading:"ふたあい",hex:"#8080C0",rgb:"128, 128, 192",cmyk:"33, 33, 0, 25",cat:"紫",era:"平安",
+   origin:"藍と紅（べに）の二色の染料を掛け合わせて作る紫色で「二藍（ふたあい）」と命名された。平安時代の重ね装束で多用された典雅な紫で、紫式部も好んだとされる。",
+   desc:"藍と紅を重ねた品のある紫。平安王朝の雅を象徴する色で、重ね染めによる深みと複雑さが魅力の伝統色。"},
+  {name:"半色",en:"Hashita-iro",reading:"はしたいろ",hex:"#B090C0",rgb:"176, 144, 192",cmyk:"8, 25, 0, 25",cat:"紫",era:"平安",
+   origin:"「半端な色」という意味で、「赤でも青でもない中途半端な紫」を指す色名。平安時代には紫色が高貴の色とされたため、中途半端な紫を揶揄した語が色名となった。",
+   desc:"淡い灰みがかった紫。「半端な色」という独特の命名由来を持つ、柔らかく上品な薄紫色。"},
+  // 白黒系
+  {name:"白",en:"Shiro",reading:"しろ",hex:"#FFFFFF",rgb:"255, 255, 255",cmyk:"0, 0, 0, 0",cat:"白黒",era:"古代",
+   origin:"「しろ」は古語で「清い・明るい」を意味する語根から。神道では白は神聖と清浄の象徴で、神官の装束・神前の紙垂（しで）・塩など、神事に欠かせない色。",
+   desc:"純粋な白。日本の神道では神聖・清浄の象徴であり、結婚式の白無垢にも用いられる清潔で神聖な色。"},
+  {name:"胡粉色",en:"Gofun-iro",reading:"ごふんいろ",hex:"#F5F0E8",rgb:"245, 240, 232",cmyk:"0, 2, 5, 4",cat:"白黒",era:"奈良",
+   origin:"貝殻を焼いて粉砕して作る白色顔料「胡粉（ごふん）」の色。日本画の下地・能面・浮世絵の白に使われる伝統的な顔料で、純白より温かみのある自然の白。",
+   desc:"温かみのある柔らかな白。貝殻から作る天然顔料の色で、日本画・能・浮世絵に欠かせない伝統的な白色。"},
+  {name:"白鼠",en:"Shironezumi",reading:"しろねずみ",hex:"#DCDCDC",rgb:"220, 220, 220",cmyk:"0, 0, 0, 14",cat:"白黒",era:"江戸",
+   origin:"「白に近い薄い鼠色」という意味。江戸時代「四十八茶百鼠」の流行の中で生まれた、白みがかった上品な灰色。庶民が制限の中で生み出した洗練された美意識の産物。",
+   desc:"淡く品のある薄灰色。白と鼠色の間に位置する繊細な色で、江戸期の庶民が培った洗練された美意識を体現する。"},
+  {name:"銀色",en:"Gin-iro",reading:"ぎんいろ",hex:"#C0C0C0",rgb:"192, 192, 192",cmyk:"0, 0, 0, 25",cat:"白黒",era:"平安",
+   origin:"金属の「銀（ぎん）」の光沢を表す色名。日本では金・銀は古来より格式と富の象徴で、装束・調度品・金工芸に広く用いられた。能衣装や打掛の金銀糸刺繍にも欠かせない色。",
+   desc:"光沢のある明るい灰色。金属・銀の輝きを表す色で、格式と品位を感じさせる上品な色。月光のような清々しさもある。"},
+  {name:"鉛色",en:"Namari-iro",reading:"なまりいろ",hex:"#737373",rgb:"115, 115, 115",cmyk:"0, 0, 0, 55",cat:"白黒",era:"江戸",
+   origin:"金属の「鉛（なまり）」の色から。重くどんよりした色調で、曇り空や雨の日の海の色を表す際にも使われる。江戸時代の庶民の生活道具にも多く使われた金属の色。",
+   desc:"重みのある中間の灰色。曇天や鉛色の海を表す語としても用いられる、静かで沈んだ印象の灰色。"},
+  {name:"墨色",en:"Sumi-iro",reading:"すみいろ",hex:"#3A3A3A",rgb:"58, 58, 58",cmyk:"0, 0, 0, 77",cat:"白黒",era:"奈良",
+   origin:"硯で磨った墨（すみ）の色から。松の煤（松煙）や油の煤（油煙）を膠（にかわ）で固めて作る墨は、書・水墨画・俳画など日本文化の根幹をなす色素。",
+   desc:"深くしっとりとした暗い灰色。書道・水墨画に使う墨の色で、日本の精神文化・芸術の根底に流れる凛とした色。"},
+  {name:"漆黒",en:"Sikkoku",reading:"しっこく",hex:"#0C0C0C",rgb:"12, 12, 12",cmyk:"0, 0, 0, 95",cat:"白黒",era:"平安",
+   origin:"漆（うるし）を何度も重ね塗りした際に生まれる極限の黒。輝くような深みのある黒で、漆工芸の代表色。能の烏帽子・漆塗りの調度品など、日本の格式を象徴する色。",
+   desc:"深く吸い込まれるような究極の黒。漆を幾重にも塗り重ねることで生まれる、光沢ある深みを持つ最上の黒色。"},
+  {name:"黒",en:"Kuro",reading:"くろ",hex:"#1A1A1A",rgb:"26, 26, 26",cmyk:"0, 0, 0, 90",cat:"白黒",era:"古代",
+   origin:"「くろ」は古語で「暗い」を意味する語根から。五行説では「水」に対応し、礼装の色・喪の色として用いられてきた。忍者の黒装束、歌舞伎の黒子など日本文化に深く根付く色。",
+   desc:"深みのある黒。礼装・喪の色として、また「無」を表す禅の色として、日本文化の様々な場面に登場する根源の色。"},
+  {name:"鉄色",en:"Kurogane-iro",reading:"くろがねいろ",hex:"#2C3A3A",rgb:"44, 58, 58",cmyk:"24, 0, 0, 77",cat:"白黒",era:"江戸",
+   origin:"「鉄（くろがね）」は古語で鉄を意味する語から。「黒金（くろがね）」とも書き、鉄の持つ暗い鉄錆色・暗い青灰色を指す。甲冑・刀剣など武具の色として武士の世界と深く関わる色。",
+   desc:"暗い青みがかった黒灰色。鉄の色を由来とし、強さと重みを感じさせる色。武具や甲冑を想起させる武士の色。"},
+];
+
+function lum(hex){
+  const r=parseInt(hex.slice(1,3),16);
+  const g=parseInt(hex.slice(3,5),16);
+  const b=parseInt(hex.slice(5,7),16);
+  return (r*299+g*587+b*114)/1000;
+}
+
+let cur_cat="all", cur_search="";
+
+function render(){
+  const grid=document.getElementById('colorGrid');
+  const list=COLORS.filter(c=>{
+    const catOk=cur_cat==='all'||c.cat===cur_cat;
+    const s=cur_search.toLowerCase();
+    const searchOk=!s||c.name.includes(s)||c.reading.includes(s)||
+      c.en.toLowerCase().includes(s)||c.hex.toLowerCase().includes(s)||(c.era&&c.era.includes(s));
+    return catOk&&searchOk;
+  });
+  document.getElementById('showCount').textContent=list.length+'色 表示中';
+  document.getElementById('totalCount').textContent=COLORS.length;
+  grid.innerHTML='';
+  if(!list.length){grid.innerHTML='<div class="no-results">該当する色が見つかりません</div>';return;}
+  list.forEach((c,i)=>{
+    const div=document.createElement('div');
+    div.className='color-card';
+    div.style.animationDelay=(i*0.025)+'s';
+    div.innerHTML=`<div class="card-swatch" style="background:${c.hex}"><div class="card-era-badge">${c.era||''}</div><div class="card-swatch-overlay"><span class="card-overlay-text">詳細を見る →</span></div></div><div class="card-info"><div class="card-name-row"><span class="card-name-jp">${c.name}</span><span class="card-name-en">${c.en}</span></div><div class="card-reading">${c.reading}</div><div class="card-codes"><span class="code-chip" data-copy="${c.hex.toUpperCase()}"><span class="code-chip-label">HEX</span>${c.hex.toUpperCase()}</span><span class="code-chip" data-copy="rgb(${c.rgb})"><span class="code-chip-label">RGB</span>${c.rgb}</span></div></div>`;
+    div.querySelector('.card-swatch').addEventListener('click',()=>openModal(c));
+    div.querySelector('.card-info').addEventListener('click',e=>{if(!e.target.closest('.code-chip'))openModal(c);});
+    div.querySelectorAll('.code-chip').forEach(chip=>{chip.addEventListener('click',e=>{e.stopPropagation();copy(chip.dataset.copy,'コピー：'+chip.dataset.copy);});});
+    grid.appendChild(div);
+  });
+}
+
+function openModal(c){
+  document.getElementById('modalSwatch').style.background=c.hex;
+  document.getElementById('mName').textContent=c.name;
+  document.getElementById('mNameEn').textContent=c.en;
+  document.getElementById('mReading').textContent=c.reading;
+  document.getElementById('mOrigin').textContent=c.origin;
+  document.getElementById('mDesc').textContent=c.desc;
+  const codes=[{l:'HEX',v:c.hex.toUpperCase()},{l:'RGB',v:c.rgb},{l:'CMYK',v:c.cmyk}];
+  document.getElementById('mCodes').innerHTML=codes.map(cd=>`<div class="modal-code-block" data-val="${cd.v}"><div class="mcb-label">${cd.l}</div><div class="mcb-val">${cd.v}</div></div>`).join('');
+  document.querySelectorAll('.modal-code-block').forEach(b=>{b.addEventListener('click',()=>{copy(b.dataset.val,b.dataset.val+' をコピー');b.querySelector('.mcb-val').classList.add('copied-flash');setTimeout(()=>b.querySelector('.mcb-val').classList.remove('copied-flash'),1200);});});
+  const tags=[];if(c.era)tags.push(c.era+'の色');tags.push(c.cat+'系');
+  document.getElementById('mTags').innerHTML=tags.map(t=>`<span class="modal-tag">${t}</span>`).join('');
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('overlay').classList.remove('open');document.body.style.overflow='';}
+function copy(text,msg){navigator.clipboard.writeText(text).catch(()=>{});showToast(msg);}
+let tt;function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200);}
+document.querySelectorAll('.nav-cat').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.nav-cat').forEach(b=>b.classList.remove('active'));btn.classList.add('active');cur_cat=btn.dataset.cat;render();});});
+document.getElementById('searchInput').addEventListener('input',e=>{cur_search=e.target.value.trim();render();});
+document.getElementById('overlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal();});
+document.getElementById('modalClose').addEventListener('click',closeModal);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+render();
+</script>
+</body>
+</html>
